@@ -131,6 +131,7 @@ Use the source that owns the subject. The organization profile is an orientation
 | Source class | What it establishes | Where to go |
 |---|---|---|
 | Enterprise conceptual baseline | Organization-level definition, semantic distinctions and cross-programme boundaries | [AO-CBC-001](../docs/architecture/AO-CBC-001-conceptual-baseline.md) |
+| Trust model | The trust semantics and continuous decision loop governing every consequential agent action | [AO-TM-001](../docs/assurance/AO-TM-001-agentic-operations-trust-model.md) |
 | Organization change authority | Approved scope and requirements for this profile evolution | [CR-AO-ORG-001](../change-requests/CR-AO-ORG-001-organization-purpose-and-authority.md) |
 | Agent management specifications | Normative agent profile, bootstrap and discovery contracts | Spec-443, Spec-444 and Spec-445 repositories below |
 | Model governance | Model approval, assignment and governance authority | [model-authority](https://github.com/Agentic-Operation/model-authority) |
@@ -313,6 +314,59 @@ flowchart TB
 
 The architecture is a conceptual view of repository responsibilities, not a mandatory deployment topology. Services may be deployed separately or integrated into a broader platform, provided the applicable contracts and controls are preserved.
 
+## The Agentic Operations Trust Model
+
+The Agentic Operations Trust Model defines the trust semantics and the continuous decision loop that govern every consequential action performed under this organization's contracts and services. Its central position:
+
+> **Trust is not a permanent property of an agent. It is a contextual, time-bounded, evidence-dependent, and revocable decision about whether a particular action should be permitted now.**
+
+Two distinctions follow immediately. **Autonomy level is not trust level**: an organization can operate with high autonomy and immature agent governance, or with strong governance at low autonomy. And a valid credential, capability or Agent Card establishes only *potential* authority: every consequential action still requires a contextual trust evaluation before execution. The model is deliberately complementary to enterprise identity, Zero Trust, AI risk management, software supply chain security and operational governance — it defines how those disciplines compose around autonomous operational authority.
+
+![Figure 6 — The Agentic Operations Trust Model as a delegation assertion](assets/trust-model-figure-1.png)
+
+*Figure 6. The trust model expressed as a delegation assertion between trustor and trustee. This is the design-time and delegation-time contract: principal P delegates capability C to workload W for scope S until time T, subject to evidence E, constraints K, and revocation conditions R. A token is a credential or capability artifact, not the accountable trustee.*
+
+The model's five assurance domain aspects are implemented across the organization's repositories:
+
+| Assurance domain aspect | Question it answers | Where it is implemented |
+|---|---|---|
+| **Identity and Provenance** | Who or what is acting, and what is its operational provenance? | [agent-profile-management](https://github.com/Agentic-Operation/agent-profile-management) (Spec-443), [agent-bootstrap-management](https://github.com/Agentic-Operation/agent-bootstrap-management) (Spec-444), [agent-discovery-card](https://github.com/Agentic-Operation/agent-discovery-card) (Spec-445), [agent-registry](https://github.com/Agentic-Operation/agent-registry) |
+| **Authority and Delegation** | Who authorized the action, what was delegated, and what constraints apply? | [agent-profile-management](https://github.com/Agentic-Operation/agent-profile-management) (declared authority, ODP-EL constraints), [agent-orchestrator](https://github.com/Agentic-Operation/agent-orchestrator) (§6.4 topology, delegation chains) |
+| **Capability and Policy** | What can the agent invoke, under which policies and boundaries? | [tool-mcp-manager](https://github.com/Agentic-Operation/tool-mcp-manager) (tool/MCP bindings and scopes), [model-authority](https://github.com/Agentic-Operation/model-authority) (pinned model, provenance, risk class) |
+| **Context, Evidence and Evaluation** | What does the agent know, how current is it, and how will outcomes be evaluated? | [agent-conformance](https://github.com/Agentic-Operation/agent-conformance) (validators, C1–C20, integrity checks), registry and outcome evidence |
+| **Intervention and Containment** | How can the operation be stopped, authority withdrawn, and state recovered? | [agent-rollout-controller](https://github.com/Agentic-Operation/agent-rollout-controller) (rollback, inventory, environment-instance sync) |
+
+Five trust objects keep these concerns separate in implementation:
+
+| Object | Meaning | Typical lifetime |
+|---|---|---|
+| Identity assertion | The identified agent workload and environment instance | Workload/session lifetime |
+| Delegation grant | An accountable principal delegates bounded authority to an actor | Explicitly expirable and revocable |
+| Capability | The actor potentially can invoke a constrained action on specified resources | Grant or environment lifetime |
+| Contextual trust decision | Whether this action should be permitted, constrained, denied, or escalated now | One decision context |
+| Execution permit | Short-lived authorization bound to the exact canonical action and approval | One action or execution attempt |
+
+The five aspects operate as a continuous control loop around every consequential action:
+
+![Figure 7 — The AgenticOps Trust Decision Loop](assets/trust-model-figure-2.png)
+
+*Figure 7. The trust decision loop, integrated with the five trust assurance domain aspects. Ex-ante evidence feeds the contextual policy decision before enforcement; ex-post evidence feeds evaluation and learning after it. Containment is reachable from policy evaluation, approval, execution, monitoring, verification and recovery — not only as a terminal activity.*
+
+The policy decision point may respond with `permit`, `permit_with_constraints`, `deny`, `escalate`, `read_only`, or `alternative_safe_procedure`. The agent is never its own final enforcement point; enforcement is separated (PDP/PEP) and provided by the governing procedure and harness layers. When trust conditions fail, agent/platform containment (suspend actor, revoke credentials, invalidate capability, restrict tools, roll back deployment) and operational/service containment (abort, compensate, restore safe state, escalate) proceed as separate tracks.
+
+Every consequential action should satisfy six trust invariants:
+
+1. **Least Authority** — only the authority required for the task; broad standing privileges are not the default.
+2. **Monotonic Delegation** — delegated authority never exceeds the delegating actor's authority.
+3. **Bounded Lifetime** — authority has an explicit lifetime; no expiry turns temporary authorization into persistent privilege.
+4. **Explicit Accountability** — every action is attributable to agent, principal, delegation chain, capability, policy decision, evidence and outcome.
+5. **Contextual Authorization** — possession of a capability does not authorize execution; context, risk and evidence decide.
+6. **Fail Closed Under Uncertainty** — when conditions cannot be established, transition to a defined degraded state (deny, read-only, quarantine, human approval, reduced capability, alternative safe procedure); never assume uncertainty means "continue".
+
+Applied together these produce the operational rule: no valid identity, no action; no valid delegation, no action; no accepted evidence, no action; no required ex-ante assurance acceptance, no high-impact action; no exact action-bound permit, no execution; no validated recovery, no autonomous execution.
+
+The full model — assurance domain definitions, the delegation-assertion semantics, the trust decision loop, technical foundations (workload identity, SLSA provenance, delegation grants, capability design, PDP/PEP separation, evidence classes), worked mappings (IG1496 closed loop, Zero-trust agents Catalyst) and governance/accountability roles — is maintained in [AO-TM-001 — Agentic Operations Trust Model](../docs/assurance/AO-TM-001-agentic-operations-trust-model.md), which answers finding OAR-05 of [AO-OAR-001](../docs/assurance/AO-OAR-001-operational-assurance-review.md). The integration is recorded in [CR-AO-ORG-003](../change-requests/CR-AO-ORG-003-trust-model-integration.md). Source: *Agentic Operations Trust Model* v1.0.0 (2026-09-24).
+
 ## Repository map
 
 ### Normative specifications (draft)
@@ -345,7 +399,7 @@ These repositories provide reference implementations and local run instructions.
 
 ## Assurance: from authoring to runtime
 
-Conformance is not a single test at publication time. The lifecycle applies checks before an artifact is accepted, when changes are integrated, and when an agent starts in its runtime environment.
+Conformance is not a single test at publication time. The lifecycle applies checks before an artifact is accepted, when changes are integrated, and when an agent starts in its runtime environment. The trust semantics that wrap this pipeline — how authority is established, how the contextual decision is made, and how trust is revoked — are defined in [the Agentic Operations Trust Model](#the-agentic-operations-trust-model).
 
 ```mermaid
 flowchart LR
@@ -369,7 +423,7 @@ Key lifecycle controls include:
 
 ## Autonomy, authority, and accountability
 
-Autonomy should not be interpreted as unrestricted permission. An agent's ability to perform a task, its declared autonomy level, the impact of an action, and the authority granted in a particular environment are related but distinct considerations.
+Autonomy should not be interpreted as unrestricted permission. An agent's ability to perform a task, its declared autonomy level, the impact of an action, and the authority granted in a particular environment are related but distinct considerations. The trust model formalizes this: autonomy level is not trust level, and the decision to permit an action is contextual and revocable — see [the Agentic Operations Trust Model](#the-agentic-operations-trust-model).
 
 ```mermaid
 flowchart TD
