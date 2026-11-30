@@ -502,9 +502,8 @@ The critical distinction is between technical ownership and accountability for t
 
 ## 13. References
 
-- Technehub Lab **IG1579** — Agentic Operations definition.
-- Technehub Lab **IG1496** — Wireless Optimization Agent Case Study, China Mobile Guangdong Province, v1.0.0.
-- Technehub Lab **Zero-trust agents for Autonomous Networks Catalyst** — IPOE pattern.
+- Agentic Operation definition.
+- Wireless Optimization Agent Case Study
 - [SLSA](https://slsa.dev) — Supply-chain Levels for Software Artifacts.
 - [Agentic Operating Procedure programme](https://github.com/agentic-operating-procedure) — owns the enforcement architecture this model composes with; see especially [aop-architecture — trust architecture](https://github.com/agentic-operating-procedure/aop-architecture/blob/main/docs/aop-trust-architecture-architecture-scope.md).
 - [AO-OAR-001 — Operational Assurance Review](AO-OAR-001-operational-assurance-review.md), section 6 (*Enterprise trust model for human and non-human work*) and finding OAR-05.
