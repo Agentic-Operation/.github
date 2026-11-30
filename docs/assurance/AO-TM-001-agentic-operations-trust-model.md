@@ -1,4 +1,5 @@
-# AO-TM-001 — Agentic Operations Trust Model
+# Agentic Operations Trust Model 
+*AO-TM-001*
 
 | Field | Value |
 |---|---|
