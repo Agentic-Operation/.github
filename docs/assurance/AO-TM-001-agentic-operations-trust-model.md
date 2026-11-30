@@ -7,7 +7,7 @@
 | Title | Agentic Operations Trust Model — the trust semantics and continuous decision loop for accountable agentic operations |
 | Version | 1.1.0-draft |
 | Status | Draft — restructured edition. Normative for this organization upon acceptance. Answers OAR-05 of AO-OAR-001. |
-| Source document | *Agentic Operations Trust Model* v1.0.0, 2026-09-24, author Emmanuel A. Otchere (exported 2026-11-23; imported 2026-11-29; restructured 2026-11-30) |
+| Source document | *Agentic Operations Trust Model* v1.0.0, 2026-07-23, author Emmanuel A. Otchere (2026-07-23; restructured 2026-10-30) |
 | Classification | Trust model definition and orientation for this organization. It composes with, and does not redefine, AOP programme normative clauses. |
 | Owning organization | Agentic-Operation |
 | Repository | `.github` |
