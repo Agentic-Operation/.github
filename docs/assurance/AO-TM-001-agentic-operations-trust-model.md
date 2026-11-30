@@ -502,7 +502,7 @@ The critical distinction is between technical ownership and accountability for t
 
 ## 13. References
 
-- Agentic Operation definition.
+- Agentic Operation definition source - [Agentic Operation](https://github.com/agentic-operation)
 - Wireless Optimization Agent Case Study
 - [SLSA](https://slsa.dev) — Supply-chain Levels for Software Artifacts.
 - [Agentic Operating Procedure programme](https://github.com/agentic-operating-procedure) — owns the enforcement architecture this model composes with; see especially [aop-architecture — trust architecture](https://github.com/agentic-operating-procedure/aop-architecture/blob/main/docs/aop-trust-architecture-architecture-scope.md).
